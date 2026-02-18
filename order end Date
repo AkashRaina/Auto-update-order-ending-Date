@@ -1,0 +1,40 @@
+
+    <div class="offer-banner">
+        <h2>Next Early Access Window Ends In:</h2>
+        <span id="offer-date">Loading...</span>
+    </div>
+    <script src="script.js"></script>
+
+<style>
+.offer-banner {
+  
+    color: #b7a46b;
+    width: 300px;
+   text-align: center;
+  font-size:12px;
+}
+#offer-date {
+    font-weight: bold;
+    font-size: 16px;
+   
+}
+</style>
+
+<script>
+// Function to update the offer date
+function updateOfferDate() {
+    const dateDisplay = document.getElementById('offer-date');
+    const today = new Date();
+    
+    // Set offer to 7 days from now
+    today.setDate(today.getDate() + 7);
+    
+    // Format the date (Month DD, YYYY)
+    const options = { year: 'numeric', month: 'long', day: 'numeric' };
+    dateDisplay.textContent = today.toLocaleDateString('en-US', options);
+}
+
+// Run function on load
+updateOfferDate();
+
+</script>
